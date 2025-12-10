@@ -7,21 +7,22 @@ import createTrip from './create-trip/index.jsx'
 import CreateTrip from './create-trip/index.jsx'
 import Header from './components/ui/custom/Header.jsx'
 
-const router=createBrowserRouter([
+import Footer from './components/ui/custom/Footer.jsx'
+
+const router = createBrowserRouter([
   {
-    path:'/',
-    element:<App />
+    path: '/',
+    element: <><Header /><App /><Footer /></>
   },
   {
-    path:'/create-trip',
-    element:<CreateTrip/>
+    path: '/create-trip',
+    element: <><Header /><CreateTrip /><Footer /></>
   }
 
 ])
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Header/>
     <RouterProvider router={router} />
   </StrictMode>,
 )
