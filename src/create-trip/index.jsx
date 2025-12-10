@@ -10,82 +10,88 @@ import { Button } from '@/components/ui/button';
 function CreateTrip() {
   const [place, setPlace] = useState();
   const [formData, setfromData] = useState({});
-  const handleInputChange=(name, value)=>{
+  const handleInputChange = (name, value) => {
     setfromData({
       ...formData,
-      [name]:value
+      [name]: value
     })
   }
 
-  useEffect(()=>{
+  useEffect(() => {
     console.log(formData);
-  },[formData])
+  }, [formData])
 
   const apiKey = import.meta.env.VITE_GEOAPIFY_API_KEY;
 
   console.log("API KEY:", apiKey);
 
   return (
-    <div className='sm:px-10 md:px-32 lg:px-56 xl:px-72 px-5 mt-10'>
+    <div className='max-w-4xl mx-auto px-5 mt-10 mb-20'>
       <h2 className='font-bold text-3xl'>Let Us Know Your Preferences ⛺⛵</h2>
-      <p className='mt-3 text-gray-500 text-xl'>Just provide some basic information</p>
+      <p className='mt-3 text-gray-500 text-xl'>Just provide some basic information, and our trip planner will generate a customized itinerary based on your preferences.</p>
 
-      <div className='mt-20 flex flex-col gap-10'>
-        <h2 className='text-xl my-3 font-medium'>Your destination...</h2>
+      <div className='mt-16 flex flex-col gap-9'>
 
-        <GeoapifyContext apiKey={apiKey}>
-          <GeoapifyGeocoderAutocomplete
-            placeholder="Enter destination"
-            value={place}
-            onSelect={(value) => {setPlace(value);handleInputChange('location', value);
-}}
-          />
-        </GeoapifyContext>
-
+        {/* Destination */}
         <div>
-          <h2 className='text-xl my-3 font-medium'>Expected Trip Duration</h2>
-          <Input placeholder={'Ex.7'} type="number"
-          onChange={(e)=>handleInputChange('noOfDays',e.target.value)} />
+          <h2 className='text-xl my-3 font-medium'>What is destination of choice?</h2>
+          <GeoapifyContext apiKey={apiKey}>
+            <GeoapifyGeocoderAutocomplete
+              placeholder="Ex. Paris, France"
+              value={place}
+              onSelect={(value) => { setPlace(value); handleInputChange('location', value); }}
+            />
+          </GeoapifyContext>
         </div>
 
+        {/* Duration */}
         <div>
-          <h2 className='text-xl my-3 font-medium'>Your budget for experiences & tastes</h2>
-          <p>This budget is exclusively allocated for activites & dinning purpose .</p>
-          <div className='grid grid-cols-3 gap-5 mt-5'>
-            {SelectBudgetOptions.map((item, index)=>(
-              <div key={index} 
-               onClick={()=>handleInputChange('budget',item.title)}
-               className='p-4 border cursor-pointer rounded-lg hover:shadow-lg'>
-                <h2 className='text-4xl'>{item.icon}</h2>
-                <h2 className='font-bold text-lg'>{item.title}</h2>
-                <h2 className='text-sm text-gray-500'>{item.desc}</h2>
-                <h2 className='text-green-500'>{item.range}</h2>
-              </div>
-            ))}
-          </div>
+          <h2 className='text-xl my-3 font-medium'>How many days are you planning your trip?</h2>
+          <Input placeholder={'Ex. 3'} type="number"
+            onChange={(e) => handleInputChange('noOfDays', e.target.value)} />
         </div>
 
+        {/* Budget */}
         <div>
-          <h2 className='text-xl my-3 font-medium'>So, Who you're traveling with ?</h2>
-          <div className='grid grid-cols-4 gap-5 mt-5'>
-            {SelectTravelersList.map((item, index)=>(
+          <h2 className='text-xl my-3 font-medium'>What is Your Budget?</h2>
+          <p className='text-gray-500 text-sm mb-4'>The budget is exclusively allocated for activities and dining purposes.</p>
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-5'>
+            {SelectBudgetOptions.map((item, index) => (
               <div key={index}
-               onClick={()=>handleInputChange('traveler',item.people)}
-              className='p-4 border cursor-pointer rounded-lg hover:shadow-lg'>
-                <h2 className='text-4xl'>{item.icon}</h2>
+                onClick={() => handleInputChange('budget', item.title)}
+                className={`p-4 border rounded-lg hover:shadow-lg cursor-pointer transition-all hover:scale-105
+               ${formData?.budget == item.title && 'shadow-lg border-black'}
+               `}>
+                <h2 className='text-4xl mb-2'>{item.icon}</h2>
                 <h2 className='font-bold text-lg'>{item.title}</h2>
                 <h2 className='text-sm text-gray-500'>{item.desc}</h2>
-                <h2 className='text-green-500'>{item.range}</h2>
               </div>
             ))}
           </div>
         </div>
 
-        <div className='my-10 justify-end flex'>
-          <Button>Genie, Generate My Plan</Button>
+        {/* Travelers */}
+        <div>
+          <h2 className='text-xl my-3 font-medium'>Who do you plan on traveling with on your next adventure?</h2>
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-5'>
+            {SelectTravelersList.map((item, index) => (
+              <div key={index}
+                onClick={() => handleInputChange('traveler', item.people)}
+                className={`p-4 border rounded-lg hover:shadow-lg cursor-pointer transition-all hover:scale-105
+               ${formData?.traveler == item.people && 'shadow-lg border-black'}
+               `}>
+                <h2 className='text-4xl mb-2'>{item.icon}</h2>
+                <h2 className='font-bold text-lg'>{item.title}</h2>
+                <h2 className='text-sm text-gray-500'>{item.desc}</h2>
+              </div>
+            ))}
+          </div>
         </div>
 
-        
+        <div className='my-10 flex justify-end'>
+          <Button size="lg">Genie, Generate My Plan</Button>
+        </div>
+
       </div>
     </div>
   );
